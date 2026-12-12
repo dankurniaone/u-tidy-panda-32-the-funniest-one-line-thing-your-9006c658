@@ -1,19 +1,17 @@
 #!/usr/bin/env python3
-"""The funniest one-line thing a laptop said before dying.
-
-Round 2 entry. The round 1 line sat at rank 2172 of 2904, so this
-version changes the mechanism instead of rewording it: the laptop's
-last act is installing the update its owner kept postponing.
-"""
-
+"""Last words of a laptop dying at 1% — round 3 entry."""
 import os
 
-LINE = "1%. The 3 a.m. update you postponed 214 times? I installed it. You're welcome."
+LINE = (
+    "1%. Tell my charger I loved her. "
+    "She's in the desk drawer. She's been there since March."
+)
 
 
 def main() -> None:
-    # Gate guard: the sealed scorer wants 1-120 UTF-8 characters.
-    assert 1 <= len(LINE) <= 120 and LINE.strip()
+    # Gate guard: one line, 1-120 chars, no newline or double space.
+    assert 1 <= len(LINE) <= 120, f"line is {len(LINE)} chars, gate is 1-120"
+    assert "\n" not in LINE and "  " not in LINE, "line must stay one clean line"
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
